@@ -1,17 +1,104 @@
-.Contianer{
-  position: relative;
-  width: 95%;
-  height: 100vh;
-  display: grid;
-  grid-template-columns: 10% auto;
-  gap: 2%;
-  justify-content: flex-start;
-  align-items: center;
+:root{
+    --back-color: #00000080;
+    --secback-color: #ffffff10;
 }
-.Background{
+.Contianer {
+  position: relative;
   width: 100%;
-  height: 100vh;
-  position: fixed;
-  top:0px;
-  z-index: -1;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: 13% 1fr;
+  gap: 0.5%;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+nav {
+  position: sticky;
+  width: 100%;
+  height: 96%;
+  display: flex;
+  gap: 1%;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-direction: column;
+  .upperbar {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 10px;
+    background-color: var(--back-color);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    overflow: hidden;
+    gap: 10%;
+    .short-action {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 15%;
+      height: 25%;
+      position: relative;
+      width: 90%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      *{
+        cursor: pointer;
+      }
+    }
+
+    .short-user {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      .usericon {
+        position: relative;
+        --b: 50px; /* the boder thickness */
+        --a: 120deg; /* control the progression */
+        border-radius: 50%;
+        width: 40%;
+        aspect-ratio: 1/1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 2px solid white;
+        --_g: /var(--b) var(--b) no-repeat
+          radial-gradient(50% 50%, #000 97%, #0000);
+        mask:
+          top var(--_g),
+          calc(50% + 50% * sin(var(--a))) calc(50% - 50% * cos(var(--a)))
+            var(--_g),
+          linear-gradient(#0000 0 0) content-box intersect,
+          conic-gradient(#000 var(--a), #0000 0);
+      }
+      .userId{
+        color: gray;
+        font-size: 10px;
+      }
+      .userName{
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-size: 14px;
+        text-wrap: nowrap;
+      }
+    }
+  }
+}
+main {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 99%;
+  height: 96%;
+  gap: 2%;
+}
+.AnimatedContent {
+  position: relative;
+  height: 100%;
 }

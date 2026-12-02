@@ -13,6 +13,7 @@
   --rs-idle: 0.7;
   --rs-hover: 0.9;
   --rs-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --back-color: #00000080;
 
   display: inline-grid;
   grid-auto-flow: row;
@@ -20,7 +21,7 @@
   vertical-align: top;
   padding: var(--rs-inset);
   border-radius: var(--rs-radius);
-  background: var(--rs-track);
+  background-color: var(--back-color);
   font-family: inherit;
   touch-action: pan-x;
   user-select: none;
@@ -31,6 +32,7 @@
   width: 100%;
   position: sticky;
   top: 2%;
+  left: 1%;
   backdrop-filter: blur(10px);
 }
 
@@ -51,7 +53,7 @@
   gap: 6px;
   min-height: var(--rs-min);
   padding: var(--rs-pad) 12px;
-  margin: 0;
+  margin: 5% 0;
   border: 0;
   border-radius: var(--rs-thumb-radius);
   background: none;
@@ -105,7 +107,12 @@
   grid-auto-rows: auto;
   background: var(--rs-thumb);
   color: var(--rs-ink-active);
+  opacity: 0;
   pointer-events: none;
+}
+
+.rubber-segment__thumb[data-ready] {
+  opacity: 1;
 }
 
 .rubber-segment[data-equal] .rubber-segment__thumb {

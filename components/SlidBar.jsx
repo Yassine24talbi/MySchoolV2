@@ -46,7 +46,7 @@ const nearestSlot = (slots, y) => {
 export default function RubberSegment({
   items,
   value,
-  defaultValue,
+  defaultValue = items[0],
   onChange,
   trackColor = '#27272a',
   thumbColor = '#fafafa',
@@ -67,6 +67,7 @@ export default function RubberSegment({
 }) {
   const list = items.map(item => (typeof item === 'string' ? { value: item, label: item } : item));
   const [inner, setInner] = useState(defaultValue ?? list[0]?.value);
+  const [thumbReady, setThumbReady] = useState(false);
   const current = value !== undefined ? value : inner;
   const index = Math.max(
     0,
@@ -120,10 +121,16 @@ export default function RubberSegment({
   const listKey = list.map(item => item.value).join('|');
   useLayoutEffect(() => {
     measure();
+    // Motion values update on the next frame. Keep the thumb hidden until its
+    // measured clip path has reached the DOM, otherwise it paints over the rail.
+    const readyFrame = requestAnimationFrame(() => setThumbReady(true));
     const observer = new ResizeObserver(measure);
     if (trackRef.current) observer.observe(trackRef.current);
     if (typeof document !== 'undefined' && document.fonts) document.fonts.ready.then(measure);
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(readyFrame);
+      observer.disconnect();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [listKey, size, inset, equalSlots]);
 
@@ -347,7 +354,12 @@ export default function RubberSegment({
           {item.label}
         </button>
       ))}
-      <motion.div className="rubber-segment__thumb" aria-hidden="true" style={{ clipPath }}>
+      <motion.div
+        className="rubber-segment__thumb"
+        data-ready={thumbReady ? '' : undefined}
+        aria-hidden="true"
+        style={{ clipPath }}
+      >
         {list.map(item => (
           <span key={item.value} className="rubber-segment__item rubber-segment__copy">
             {item.icon}
