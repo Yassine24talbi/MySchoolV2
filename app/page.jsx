@@ -3,7 +3,7 @@
 import "./style.module.css";
 import { useState } from "react";
 
-import { User,ArrowOutRightSquareHalf,Sun } from "@boxicons/react";
+import { User, ArrowOutRightSquareHalf, Sun } from "@boxicons/react";
 
 import RubberSegment from "../components/SlidBar";
 import SplitText from "../components/SplitText";
@@ -30,39 +30,35 @@ export default function Home() {
   return (
     <div className="Contianer">
       <nav>
-        <div className="upperbar">
-          <div className="short-action">
-            <Sun />
-            <ArrowOutRightSquareHalf />
-          </div>
+        <div className="upperbar">  
           <div className="short-user">
             <span className="usericon">
-              <User/>
+              <User />
             </span>
             <p className="userId">#USR-1</p>
             <h1 className="userName">Yassine Talbi</h1>
           </div>
         </div>
         <RubberSegment
-        items={Object.keys(tabs)}
-        defaultValue="Dashboard"
-        className="navlist"
-        onChange={(value) => SetActiveTab(value)}
-        trackColor="#27272a"
-        thumbColor="#fafafa"
-        textColor="#fafafa"
-        activeTextColor="#18181b"
-        size="md"
-        radius={10}
-        inset={3}
-        equalSlots
-        stretch={100}
-        squash={3}
-        speed={1}
-        glide={75}
-        draggable
-        preset="periods"
-        disabled={false}
+          items={Object.keys(tabs)}
+          defaultValue="Dashboard"
+          className="navlist"
+          onChange={(value) => SetActiveTab(value)}
+          trackColor="#27272a"
+          thumbColor="#fafafa"
+          textColor="#fafafa"
+          activeTextColor="#18181b"
+          size="md"
+          radius={10}
+          inset={3}
+          equalSlots
+          stretch={100}
+          squash={3}
+          speed={1}
+          glide={75}
+          draggable
+          preset="periods"
+          disabled={false}
         />
       </nav>
       <main>
@@ -76,7 +72,7 @@ export default function Home() {
           threshold={0.1}
           className="AnimatedContent"
         >
-          <ActiveComponent />
+          <ActiveComponent className="ActiveComponent" />
         </AnimatedContent>
       </main>
     </div>

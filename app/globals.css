@@ -122,6 +122,13 @@
   * {
     @apply border-border outline-ring/50;
   }
+    ::-webkit-scrollbar{
+      width: 7px;
+    }
+    ::-webkit-scrollbar-thumb{
+      background-color: white;
+      border-radius: 5px;
+    }
   body {
     @apply bg-background text-foreground;
     position: relative;
